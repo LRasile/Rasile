@@ -4,6 +4,7 @@ import { useRouter } from 'next/router'
 
 const prototypes = [
   { href: '/Prototypes/Pokedex', icon: null, label: 'Pokédex', description: 'Look up type match ups and damage multipliers for any Pokémon' },
+  { href: '/Prototypes/PokemonDamageCalc', icon: '🧮', label: 'PokemonDamageCalc', description: 'Look up damage calculations' },
   { href: '/Prototypes/SearchSelector', icon: '🔍', label: 'Search Selector', description: 'Searchable dropdown component that filters a string array as you type, bindable to forms' },
   { href: '/Prototypes/LRLoading', icon: '🌈', label: 'Logo Loader', description: 'Animated rainbow gradient loading indicator using the Rasile logo' },
   { href: '/Prototypes/JungleClears', icon: '🌲', label: 'Jungle Clears', description: 'League of Legends jungle route planner pulled live from Google Sheets' },
