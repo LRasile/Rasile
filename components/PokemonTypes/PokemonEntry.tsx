@@ -102,6 +102,10 @@ export default function PokemonEntry({ pokemon, typeEfficacy, build, eager }: Po
             height={48}
             loading={eager ? 'eager' : 'lazy'}
             onLoad={() => setImgLoaded(true)}
+            onError={(e) => {
+              e.currentTarget.onerror = null
+              e.currentTarget.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`
+            }}
             style={{ opacity: imgLoaded ? 1 : 0, transition: 'opacity 0.3s' }}
           />
         </div>

@@ -173,6 +173,10 @@ export default function PokemonEffectiveness({ pokedex, typeEfficacy, pokemonBui
                     alt=""
                     width={32}
                     height={32}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null
+                      e.currentTarget.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`
+                    }}
                   />
                   <span>#{p.id} {formatPokemonName(p.name)}</span>
                 </div>
@@ -205,6 +209,9 @@ const CHAMPIONS_NEW_MEGAS = [
   'golurk-mega', 'chesnaught-mega', 'delphox-mega', 'greninja-mega',
   'floette-mega', 'meowstic-mega', 'hawlucha-mega', 'crabominable-mega',
   'drampa-mega', 'scovillain-mega', 'glimmora-mega',
+  'raichu-mega-x', 'raichu-mega-y',
+  'staraptor-mega', 'scolipede-mega', 'scrafty-mega', 'eelektross-mega',
+  'pyroar-mega', 'malamar-mega', 'barbaracle-mega', 'dragalge-mega', 'falinks-mega',
 ]
 
 function parseRestPokemon(data) {
