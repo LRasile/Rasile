@@ -93,6 +93,10 @@ export const CHAMPIONS_NAMES = new Set([
   'quaquaval', 'maushold', 'garganacl', 'armarouge', 'ceruledge', 'bellibolt', 'scovillain',
   'espathra', 'tinkaton', 'palafin', 'palafin-zero', 'palafin-hero', 'orthworm', 'glimmora', 'farigiraf', 'kingambit',
   'sinistcha', 'archaludon', 'hydrapple',
+  'vileplume', 'qwilfish', 'sceptile', 'blaziken', 'swampert', 'mawile', 'metagross',
+  'staraptor', 'musharna', 'scolipede', 'scrafty', 'eelektross',
+  'pyroar', 'malamar', 'barbaracle', 'dragalge',
+  'grimmsnarl', 'falinks', 'overqwil', 'houndstone', 'annihilape', 'gholdengo',
   // Regional variants available in Pokémon Champions
   'raichu-alola', 'ninetales-alola', 'arcanine-hisui',
   'slowbro-galar', 'slowking-galar', 'tauros-paldea-combat',
@@ -116,6 +120,8 @@ const CHAMPIONS_SPRITE_MAP: Record<string, string> = {
   'banette-mega': '354-m.png', 'absol-mega': '359-m.png', 'glalie-mega': '362-m.png',
   'lopunny-mega': '428-m.png', 'garchomp-mega': '445-m.png', 'lucario-mega': '448-m.png',
   'abomasnow-mega': '460-m.png', 'gallade-mega': '475-m.png', 'audino-mega': '531-m.png',
+  'sceptile-mega': '254-m.png', 'blaziken-mega': '257-m.png', 'swampert-mega': '260-m.png',
+  'mawile-mega': '303-m.png', 'metagross-mega': '376-m.png',
   // Champions-exclusive megas
   'clefable-mega': '036-m.png', 'victreebel-mega': '071-m.png', 'starmie-mega': '121-m.png',
   'dragonite-mega': '149-m.png', 'meganium-mega': '154-m.png', 'feraligatr-mega': '160-m.png',
@@ -125,6 +131,10 @@ const CHAMPIONS_SPRITE_MAP: Record<string, string> = {
   'greninja-mega': '658-m.png', 'floette-mega': '670-m.png', 'meowstic-mega': '678-m.png',
   'hawlucha-mega': '701-m.png', 'crabominable-mega': '740-m.png', 'drampa-mega': '780-m.png',
   'scovillain-mega': '952-m.png', 'glimmora-mega': '970-m.png',
+  'raichu-mega-x': '026-mx.png', 'raichu-mega-y': '026-my.png',
+  'staraptor-mega': '398-m.png', 'scolipede-mega': '545-m.png', 'scrafty-mega': '560-m.png',
+  'eelektross-mega': '604-m.png', 'pyroar-mega': '668-m.png', 'malamar-mega': '687-m.png',
+  'barbaracle-mega': '689-m.png', 'dragalge-mega': '691-m.png', 'falinks-mega': '870-m.png',
   // Regional forms (PokeAPI assigns these IDs in the 10xxx range, not the national dex)
   'palafin-hero': '964-h.png',
   'raichu-alola': '026-a.png', 'ninetales-alola': '038-a.png', 'arcanine-hisui': '059-h.png',
