@@ -55,9 +55,9 @@ function downloadFile(imgUrl, dest) {
 
   console.log(`Found ${imgUrls.length} images on page`)
 
-  // Filter to likely Pokemon sprite images (skip banners, icons, logos etc)
+  // Filter to Pokemon sprite images from Pokemon HOME small sprites
   const spriteUrls = imgUrls.filter((url) => {
-    return /\/(pokedex-champions|champions)\/.+\.(png|jpg|gif)$/i.test(url)
+    return /\/pokemonhome\/pokemon\/small\/.+\.png$/i.test(url)
   })
 
   console.log(`Filtered to ${spriteUrls.length} sprite URLs`)
