@@ -18,6 +18,7 @@ const prototypes = [
   { href: '/Prototypes/Sourdough', icon: '🍞', label: 'Sourdough Guide', description: 'Complete guide to sourdough — starter care, feeding schedule, and baking a loaf' },
   { href: '/Prototypes/VegPatch', icon: '🥦', label: 'Veg Patch', description: 'Plan and track your vegetable garden beds' },
   { href: '/Prototypes/PhpMigration', icon: '🐘', label: 'PHP Gotchas', description: 'Common PHP pitfalls and migration gotchas for .NET developers' },
+  { href: '/Prototypes/DateFns', icon: '📅', label: 'Date-fns Todos', description: 'Todo list demoing date-fns locale switching and relative time formatting' },
 ]
 
 export default function Prototypes() {
