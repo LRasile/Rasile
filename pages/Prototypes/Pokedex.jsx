@@ -207,7 +207,7 @@ const CHAMPIONS_NEW_MEGAS = [
   'meganium-mega', 'feraligatr-mega', 'skarmory-mega', 'chimecho-mega',
   'froslass-mega', 'emboar-mega', 'excadrill-mega', 'chandelure-mega',
   'golurk-mega', 'chesnaught-mega', 'delphox-mega', 'greninja-mega',
-  'floette-mega', 'meowstic-mega', 'hawlucha-mega', 'crabominable-mega',
+  'floette-mega', 'meowstic-male-mega', 'meowstic-female-mega', 'hawlucha-mega', 'crabominable-mega',
   'drampa-mega', 'scovillain-mega', 'glimmora-mega',
   'raichu-mega-x', 'raichu-mega-y',
   'staraptor-mega', 'scolipede-mega', 'scrafty-mega', 'eelektross-mega',
