@@ -1,6 +1,9 @@
 {
   "name": "my-app",
   "private": true,
+  "engines": {
+    "node": ">=22 <27"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
