@@ -207,11 +207,11 @@ export interface PokemonTypeEfficacy {
 }
 
 export function parseTypeEfficacy(
-  pokemon_v2_typeefficacy
+  typeefficacy
 ): PokemonTypeEfficacy[] {
   let typeEfficacyArray = []
 
-  pokemon_v2_typeefficacy.map((item) => {
+  typeefficacy.map((item) => {
     typeEfficacyArray.push(parseType(item))
   })
 
@@ -224,17 +224,17 @@ function parseType(itemJson): PokemonTypeEfficacy {
 
   const typeEfficacy: PokemonTypeEfficacy = {
     damageFactor: damageFactor,
-    attackingType: itemJson.pokemon_v2_type.name,
-    defendingType: itemJson.pokemonV2TypeByTargetTypeId.name,
+    attackingType: itemJson.type.name,
+    defendingType: itemJson.TypeByTargetTypeId.name,
   }
 
   return typeEfficacy
 }
 
-export function parsePokemonGraphQL(pokemon_v2_pokemon): Pokemon[] {
+export function parsePokemonGraphQL(pokemon): Pokemon[] {
   let pokemonArray = []
 
-  pokemon_v2_pokemon.map((item) => {
+  pokemon.map((item) => {
     pokemonArray.push(parsePokemon(item))
   })
 
@@ -244,17 +244,17 @@ export function parsePokemonGraphQL(pokemon_v2_pokemon): Pokemon[] {
 function parsePokemon(itemJson): Pokemon {
   let typeArray: string[] = []
 
-  itemJson.pokemon_v2_pokemontypes.map((type) => {
-    typeArray.push(type.pokemon_v2_type.pokemon_v2_typenames[0].name)
+  itemJson.pokemontypes.map((type) => {
+    typeArray.push(type.type.typenames[0].name)
   })
 
   let abilityArray: PokemonAbility[] = []
 
-  itemJson.pokemon_v2_pokemonabilities.map((a) => {
-    const names = a.pokemon_v2_ability.pokemon_v2_abilitynames
-    const flavorTexts = a.pokemon_v2_ability.pokemon_v2_abilityflavortexts
+  itemJson.pokemonabilities.map((a) => {
+    const names = a.ability.abilitynames
+    const flavorTexts = a.ability.abilityflavortexts
     abilityArray.push({
-      name: names.length > 0 ? names[0].name : a.pokemon_v2_ability.name,
+      name: names.length > 0 ? names[0].name : a.ability.name,
       isHidden: a.is_hidden,
       flavorText: flavorTexts.length > 0 ? flavorTexts[0].flavor_text : '',
     })
@@ -262,8 +262,8 @@ function parsePokemon(itemJson): Pokemon {
 
   const statMap: Record<number, keyof PokemonStats> = { 1: 'hp', 2: 'attack', 3: 'defense', 4: 'specialAttack', 5: 'specialDefense', 6: 'speed' }
   const stats: PokemonStats = { hp: 0, attack: 0, defense: 0, specialAttack: 0, specialDefense: 0, speed: 0 }
-  if (itemJson.pokemon_v2_pokemonstats) {
-    itemJson.pokemon_v2_pokemonstats.forEach((s) => {
+  if (itemJson.pokemonstats) {
+    itemJson.pokemonstats.forEach((s) => {
       const key = statMap[s.stat_id]
       if (key) stats[key] = s.base_stat
     })

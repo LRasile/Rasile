@@ -201,43 +201,6 @@ export default function PokemonEffectiveness({ pokedex, typeEfficacy, pokemonBui
   )
 }
 
-// Champions megas introduced in Pokémon Champions — not yet in the GraphQL beta, fetched from REST
-const CHAMPIONS_NEW_MEGAS = [
-  'clefable-mega', 'victreebel-mega', 'starmie-mega', 'dragonite-mega',
-  'meganium-mega', 'feraligatr-mega', 'skarmory-mega', 'chimecho-mega',
-  'froslass-mega', 'emboar-mega', 'excadrill-mega', 'chandelure-mega',
-  'golurk-mega', 'chesnaught-mega', 'delphox-mega', 'greninja-mega',
-  'floette-mega', 'meowstic-male-mega', 'meowstic-female-mega', 'hawlucha-mega', 'crabominable-mega',
-  'drampa-mega', 'scovillain-mega', 'glimmora-mega',
-  'raichu-mega-x', 'raichu-mega-y',
-  'staraptor-mega', 'scolipede-mega', 'scrafty-mega', 'eelektross-mega',
-  'pyroar-mega', 'malamar-mega', 'barbaracle-mega', 'dragalge-mega', 'falinks-mega',
-]
-
-function parseRestPokemon(data) {
-  const statNameMap = {
-    'hp': 'hp', 'attack': 'attack', 'defense': 'defense',
-    'special-attack': 'specialAttack', 'special-defense': 'specialDefense', 'speed': 'speed',
-  }
-  const stats = { hp: 0, attack: 0, defense: 0, specialAttack: 0, specialDefense: 0, speed: 0 }
-  data.stats.forEach((s) => {
-    const key = statNameMap[s.stat.name]
-    if (key) stats[key] = s.base_stat
-  })
-  const cap = (str) => str.charAt(0).toUpperCase() + str.slice(1)
-  return {
-    id: data.id,
-    name: data.name,
-    types: data.types.map((t) => cap(t.type.name)),
-    abilities: data.abilities.map((a) => ({
-      name: a.ability.name.split('-').map(cap).join(' '),
-      isHidden: a.is_hidden,
-      flavorText: '',
-    })),
-    stats,
-  }
-}
-
 export async function getStaticProps() {
   // eslint-disable-next-line no-undef
   const fs = require('fs')
@@ -247,33 +210,33 @@ export async function getStaticProps() {
   const pokemonBuilds = JSON.parse(fs.readFileSync(buildsPath, 'utf8'))
 
   const client = new ApolloClient({
-    link: new HttpLink({ uri: 'https://beta.pokeapi.co/graphql/v1beta' }),
+    link: new HttpLink({ uri: 'https://graphql.pokeapi.co/v1beta2' }),
     cache: new InMemoryCache(),
   })
 
-  // https://beta.pokeapi.co/graphql/console/
+  // https://graphql.pokeapi.co/v1beta2/console
   const result = await client.query({
     query: gql`
       query samplePokeAPIquery {
-        pokemon_v2_pokemon {
+        pokemon {
           id
           name
-          pokemon_v2_pokemontypes {
-            pokemon_v2_type {
-              pokemon_v2_typenames(where: { language_id: { _eq: 9 } }) {
+          pokemontypes {
+            type {
+              typenames(where: { language_id: { _eq: 9 } }) {
                 language_id
                 name
               }
             }
           }
-          pokemon_v2_pokemonabilities {
+          pokemonabilities {
             is_hidden
-            pokemon_v2_ability {
+            ability {
               name
-              pokemon_v2_abilitynames(where: { language_id: { _eq: 9 } }) {
+              abilitynames(where: { language_id: { _eq: 9 } }) {
                 name
               }
-              pokemon_v2_abilityflavortexts(
+              abilityflavortexts(
                 where: { language_id: { _eq: 9 } }
                 order_by: { version_group_id: desc }
                 limit: 1
@@ -282,19 +245,19 @@ export async function getStaticProps() {
               }
             }
           }
-          pokemon_v2_pokemonstats {
+          pokemonstats {
             base_stat
             stat_id
           }
         }
-        pokemon_v2_typeefficacy {
+        typeefficacy {
           damage_factor
           damage_type_id
           id
-          pokemon_v2_type {
+          type {
             name
           }
-          pokemonV2TypeByTargetTypeId {
+          TypeByTargetTypeId {
             name
           }
         }
@@ -302,15 +265,8 @@ export async function getStaticProps() {
     `,
   })
 
-  // Fetch new Champions megas from REST API — not yet in the GraphQL beta
-  const newMegas = await Promise.all(
-    CHAMPIONS_NEW_MEGAS.map((name) =>
-      fetch(`https://pokeapi.co/api/v2/pokemon/${name}`).then((r) => r.json()).then(parseRestPokemon)
-    )
-  )
-
   // Sort by ID so lowest-ID entry (base form) is always kept when deduplicating
-  const allPokemon = [...parsePokemonGraphQL(result.data.pokemon_v2_pokemon), ...newMegas].sort((a, b) => a.id - b.id)
+  const allPokemon = parsePokemonGraphQL(result.data.pokemon).sort((a, b) => a.id - b.id)
 
   // Deduplicate forms with identical stats+types — keeps genuine variants (e.g. Palafin-Hero,
   // Basculegion-Female) while discarding cosmetic-only forms (e.g. Pikachu cap variants)
@@ -325,24 +281,24 @@ export async function getStaticProps() {
   return {
     props: {
       pokedex,
-      typeEfficacy: parseTypeEfficacy(result.data.pokemon_v2_typeefficacy),
+      typeEfficacy: parseTypeEfficacy(result.data.typeefficacy),
       pokemonBuilds,
     },
     revalidate: 2592000,
   }
 }
 
-// https://beta.pokeapi.co/graphql/console/
+// https://graphql.pokeapi.co/v1beta2/console
 
-// https://beta.pokeapi.co/graphql/v1beta
+// https://graphql.pokeapi.co/v1beta2
 
 // query samplePokeAPIquery {
-//     pokemon_v2_pokemon {
+//     pokemon {
 //       id
 //       name
-//       pokemon_v2_pokemontypes {
-//         pokemon_v2_type {
-//           pokemon_v2_typenames(where: {language_id: {_eq: 9}}) {
+//       pokemontypes {
+//         type {
+//           typenames(where: {language_id: {_eq: 9}}) {
 //             language_id
 //             name
 //           }
@@ -354,14 +310,14 @@ export async function getStaticProps() {
 // RESULT
 // {
 //     "data": {
-//       "pokemon_v2_pokemon": [
+//       "pokemon": [
 //         {
 //           "id": 1,
 //           "name": "bulbasaur",
-//           "pokemon_v2_pokemontypes": [
+//           "pokemontypes": [
 //             {
-//               "pokemon_v2_type": {
-//                 "pokemon_v2_typenames": [
+//               "type": {
+//                 "typenames": [
 //                   {
 //                     "language_id": 9,
 //                     "name": "Grass"
@@ -370,8 +326,8 @@ export async function getStaticProps() {
 //               }
 //             },
 //             {
-//               "pokemon_v2_type": {
-//                 "pokemon_v2_typenames": [
+//               "type": {
+//                 "typenames": [
 //                   {
 //                     "language_id": 9,
 //                     "name": "Poison"
